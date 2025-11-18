@@ -25,10 +25,31 @@ app.get('/math/circle/:r', (req, res) => {
 });
 
 //todo2
+// endpoint: obliczanie pola i obwodu prostokąta
+app.get('/math/rectangle/:width/:height', (req, res) => {
+  const width = parseFloat(req.params.width);
+  const height = parseFloat(req.params.height);
+
+  // walidacja
+  if (!Number.isFinite(width) || width <= 0 ||
+      !Number.isFinite(height) || height <= 0) {
+    return res.status(400).json({ error: 'Wymiary muszą być dodatnimi liczbami.' });
+  }
+
+  // obliczenia
+  const area = width * height;
+  const perimeter = 2 * (width + height);
+
+  res.json({
+    area: area,
+    perimeter: perimeter
+  });
+});
+
 
 //todo3
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`Server listening on port ${PORT}`);
 });
