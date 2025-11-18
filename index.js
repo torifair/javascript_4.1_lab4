@@ -48,6 +48,34 @@ app.get('/math/rectangle/:width/:height', (req, res) => {
 
 
 //todo3
+// endpoint: obliczanie potęgi i opcjonalnie pierwiastka
+app.get('/math/power/:base/:exponent', (req, res) => {
+  const base = parseFloat(req.params.base);
+  const exponent = parseFloat(req.params.exponent);
+
+  // walidacja danych
+  if (!Number.isFinite(base) || !Number.isFinite(exponent)) {
+    return res.status(400).json({ error: 'Invalid input' });
+  }
+
+  // obliczanie potęgi
+  const result = Math.pow(base, exponent);
+
+  // sprawdzanie czy użytkownik chce pierwiastek
+  const includeRoot = req.query.root === 'true';
+
+  if (includeRoot) {
+    const root = Math.sqrt(base);
+    return res.json({
+      result: result,
+      root: root
+    });
+  }
+
+  // odpowiedź bez pierwiastka
+  res.json({ result: result });
+});
+
 
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
